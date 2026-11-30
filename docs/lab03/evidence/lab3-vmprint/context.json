@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-30",
+  "source_commit": "fbfa1cb7ecff8798d0c17ad2076cf1ba29aad13a",
+  "original_member_commit": "69ceb9dfb24ca48b900d0f1a9b31be35caf495c3",
+  "commands": [
+    "./grade-lab-pgtbl vmprint",
+    "python3 tools/analyze-vmprint.py artifacts/lab3/vmprint.txt --output artifacts/lab3/vmprint/analysis.json"
+  ],
+  "result": "PASS",
+  "leaf_count": 7,
+  "source_sha256": {
+    "kernel/vm.c": "22d8ec0a7f90f0b36512a69da19861a7849b04d2830199ff8179212f048bf97a",
+    "kernel/exec.c": "0539cceec8bf5a7f7c6c161acabdcb1a186c50273518658b97483faff711e143",
+    "kernel/defs.h": "bd19afdb757af23c18424267be74aa27c42535265009a6700870846660f351e5",
+    "tools/analyze-vmprint.py": "3737d292b43651bb0b99dc15d603e62bfe11be823b5d0cc3cceb15a21716abee"
+  }
+}
