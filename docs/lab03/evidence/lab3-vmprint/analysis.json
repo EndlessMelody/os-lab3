@@ -1,0 +1,92 @@
+{
+  "root": "0x0000000087f4e000",
+  "entries": 11,
+  "leaf_count": 7,
+  "stack_pages": 2,
+  "leaves": [
+    {
+      "path": [
+        0,
+        0,
+        0
+      ],
+      "va": "0x0000000000000000",
+      "pa": "0x0000000087f4b000",
+      "pte": "0x0000000021fd2c1b",
+      "flags": "V R X U",
+      "purpose": "text/rodata"
+    },
+    {
+      "path": [
+        0,
+        0,
+        1
+      ],
+      "va": "0x0000000000001000",
+      "pa": "0x0000000087f48000",
+      "pte": "0x0000000021fd2017",
+      "flags": "V R W U",
+      "purpose": "data/BSS"
+    },
+    {
+      "path": [
+        0,
+        0,
+        2
+      ],
+      "va": "0x0000000000002000",
+      "pa": "0x0000000087f47000",
+      "pte": "0x0000000021fd1c07",
+      "flags": "V R W",
+      "purpose": "stack guard"
+    },
+    {
+      "path": [
+        0,
+        0,
+        3
+      ],
+      "va": "0x0000000000003000",
+      "pa": "0x0000000087f46000",
+      "pte": "0x0000000021fd1817",
+      "flags": "V R W U",
+      "purpose": "user stack 1"
+    },
+    {
+      "path": [
+        0,
+        0,
+        4
+      ],
+      "va": "0x0000000000004000",
+      "pa": "0x0000000087f45000",
+      "pte": "0x0000000021fd1417",
+      "flags": "V R W U",
+      "purpose": "user stack 2"
+    },
+    {
+      "path": [
+        255,
+        511,
+        510
+      ],
+      "va": "0x0000003fffffe000",
+      "pa": "0x0000000087f56000",
+      "pte": "0x0000000021fd5807",
+      "flags": "V R W",
+      "purpose": "TRAPFRAME"
+    },
+    {
+      "path": [
+        255,
+        511,
+        511
+      ],
+      "va": "0x0000003ffffff000",
+      "pa": "0x0000000080006000",
+      "pte": "0x000000002000180b",
+      "flags": "V R X",
+      "purpose": "TRAMPOLINE"
+    }
+  ]
+}
