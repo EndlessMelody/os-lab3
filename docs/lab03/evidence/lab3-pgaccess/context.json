@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-30",
+  "source_commit": "ec04af6d96e9eb2324cc0623b4d2c5f4f1762b4e",
+  "original_member_commit": "62938211c1930e2aa994d9a7670c72b6b8211411",
+  "command": "make check-pgaccess",
+  "groups_passed": 7,
+  "score": "100/100",
+  "source_sha256": {
+    "Makefile": "6183cdd33ad4b2acf92c0f6db8af3475fafa33d7e50c7a16257def88189df9cf",
+    "kernel/riscv.h": "379b3ba4ab196738938b75e83d7f98b86ef8d42b7b79b9c0ed712769dac6f82d",
+    "kernel/sysproc.c": "999bfdea04bc6ec9a39489966c4f5e0eb1137a6a1e824d0767b9b164b2140d2e",
+    "tests/pgaccesscheck.c": "d79025b354c93dd1864b0e0b71e5fb5604434a27a187c1e844482b9aed518c81",
+    "grade-lab03-pgaccess": "b8dd3c93047b237e30f86334c8a1c1703f4d9bd518ec878cec5959db4490602d"
+  }
+}
