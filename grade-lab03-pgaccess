@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Part 4.3: accessed masks, parameter boundaries and failure atomicity."""
+
+import re
+import subprocess
+from pathlib import Path
+from gradelib import *
+
+evidence = Path('artifacts/lab3/pgaccess')
+evidence.mkdir(parents=True, exist_ok=True)
+r = Runner()
+
+
+def boot(group, trace=False):
+    subprocess.run(['make', '-s', 'user/_pgaccesscheck'], check=True)
+    maybe_unlink('fs.img')
+    command = ('trace 33554432 ' if trace else '') + 'pgaccesscheck ' + group
+    r.run_qemu(save(str(evidence / (('trace-' if trace else '') + group + '.txt'))),
+               shell_script([command]),
+               make_args=['UEXTRA=user/xargstest.sh user/_pgaccesscheck'], timeout=90)
+    r.match('^PGACCESS_' + group.upper() + '_OK$',
+            no=['PGACCESS_FAIL:', 'panic:', r'usertrap\(', 'exec .* failed'])
+
+
+@test(10, 'pgaccess supplied scaffold test')
+def test_scaffold():
+    maybe_unlink('fs.img')
+    r.run_qemu(save(str(evidence / 'pgtbltest.txt')), shell_script(['pgtbltest pgaccess']))
+    r.match('^pgaccess_test: OK$', no=['PGTBL_FAIL:', 'panic:', r'usertrap\('])
+
+
+@test(20, 'pgaccess bit 0 and bit 31, mask width and reaccess')
+def test_masks(): boot('masks')
+
+
+@test(15, 'pgaccess rejected page counts, addresses and guard pages')
+def test_ranges(): boot('ranges')
+
+
+@test(15, 'pgaccess invalid output preserves accessed history')
+def test_badbuffers(): boot('badbuffers')
+
+
+@test(10, 'pgaccess writable cross-page and exact-end output')
+def test_buffers(): boot('buffers')
+
+
+@test(20, 'pgaccess per-process isolation and repeated queries')
+def test_isolation(): boot('isolation')
+
+
+@test(10, 'pgaccess trace registration uses syscall 25')
+def test_trace():
+    boot('masks', trace=True)
+    calls = re.findall(r'^\d+: syscall (\w+) -> (-?\d+)$', r.qemu.output, re.M)
+    assert_equal(bool(calls), True)
+    assert_equal({name for name, _ in calls}, {'pgaccess'})
+    assert_equal({value for _, value in calls}, {'0'})
+
+
+run_tests()
