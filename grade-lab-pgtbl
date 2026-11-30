@@ -17,13 +17,13 @@ def boot(group, commands):
     r.match(no=['PGTBL_FAIL:', 'panic:', r'usertrap\(', 'exec .* failed'])
 
 
-@test(30, 'ugetpid')
+@test(25, 'ugetpid')
 def test_ugetpid():
     boot('ugetpid', ['pgtbltest ugetpid'])
     r.match('^ugetpid_test: OK$')
 
 
-@test(30, 'vmprint')
+@test(25, 'vmprint')
 def test_vmprint():
     boot('vmprint', ['echo PGTBL_BOOT_OK'])
     r.match(r'^page table 0x[0-9a-f]{16}$', '^PGTBL_BOOT_OK$')
@@ -64,6 +64,12 @@ def test_vmprint():
 def test_pgaccess():
     boot('pgaccess', ['pgtbltest pgaccess'])
     r.match('^pgaccess_test: OK$')
+
+
+@test(10, 'combined pgtbltest')
+def test_combined():
+    boot('combined', ['pgtbltest'])
+    r.match('^ugetpid_test: OK$', '^pgaccess_test: OK$')
 
 
 run_tests()
