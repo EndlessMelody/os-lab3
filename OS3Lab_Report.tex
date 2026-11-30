@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+% Biên dịch: XeLaTeX/Tectonic hoặc pdfLaTeX (vntex).
+% TeX Gyre là phông mở đi kèm các bản phân phối TeX thông dụng.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{vntex}
+  \usepackage{mathptmx}
+  \usepackage[scaled=0.92]{helvet}
+  \usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes-regular.otf}[
+    BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf,Ligatures=TeX]
+  \setsansfont{texgyreheros-regular.otf}[
+    BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,
+    BoldItalicFont=texgyreheros-bolditalic.otf,Scale=0.9]
+  \setmonofont{texgyrecursor-regular.otf}[
+    BoldFont=texgyrecursor-bold.otf,ItalicFont=texgyrecursor-italic.otf,
+    BoldItalicFont=texgyrecursor-bolditalic.otf,Scale=0.88]
+\fi
+\usepackage{amsmath,amssymb}
+\ifPDFTeX\else
+  \usepackage{unicode-math}
+  \setmathfont{texgyretermes-math.otf}
+\fi
+\usepackage{geometry,graphicx,titlesec}
+\usepackage[table]{xcolor}
+\usepackage{caption,float,enumitem,tabularx,array,booktabs,indentfirst}
+\usepackage{fancyvrb,fancyhdr,microtype}
+\geometry{a4paper,left=2.3cm,right=2.3cm,top=2.4cm,bottom=2.3cm,
+  headheight=14pt,headsep=16pt,footskip=25pt}
+\definecolor{ink}{HTML}{20252B}
+\definecolor{darkblue}{HTML}{18384D}
+\definecolor{muted}{HTML}{606A73}
+\definecolor{lightblue}{HTML}{F2F5F7}
+\definecolor{rulegray}{HTML}{CDD3D8}
+\color{ink}
+\titleformat{\section}{\normalfont\fontsize{14}{17}\selectfont\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{14pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+\setlength{\fboxsep}{8pt}
+\setlength{\fboxrule}{0.4pt}
+\newcommand{\infobox}[2][]{\par\smallskip\noindent
+  \fcolorbox{rulegray}{lightblue}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{
+  \small\textbf{#1}\par\smallskip #2}}\par\smallskip}
+\usepackage[unicode,pdfversion=1.7,colorlinks=true,linkcolor=darkblue,urlcolor=darkblue,citecolor=darkblue]{hyperref}
+\hypersetup{pdftitle={Khai thac bang trang tren xv6-riscv},
+  pdfauthor={Phan Lê Đăng Khoa; Âu Bảo Trân; Dương Nhựt Duy},
+  pdfsubject={Bao cao thuc hanh He dieu hanh -- Lab 03},bookmarksnumbered=true}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{3pt}
+\linespread{1.1}
+\emergencystretch=1em
+\setlist{leftmargin=1.6em,itemsep=2pt,topsep=4pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{6pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,
+  justification=raggedright,singlelinecheck=false,skip=7pt}
+\captionsetup[table]{position=top}
+\newcommand{\code}[1]{\texttt{#1}}
+\DefineVerbatimEnvironment{terminal}{Verbatim}{fontsize=\small,frame=leftline,
+  rulecolor=\color{rulegray},framerule=1pt,framesep=9pt,baselinestretch=1.05}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\fontsize{8}{10}\selectfont\color{muted}HỆ ĐIỀU HÀNH\enspace /\enspace LAB 03}
+\fancyhead[R]{\sffamily\fontsize{8}{10}\selectfont\color{muted}xv6-riscv}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\input{docs/lab03/report-data.tex}
+\begin{document}
+\special{pdf:minorversion 7}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}\centering
+{\small\bfseries TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN, ĐHQG-HCM}\\[4pt]
+{\small KHOA CÔNG NGHỆ THÔNG TIN}\par
+\vspace{0.8cm}
+\includegraphics[width=4cm]{Logo_Truong.png}\par
+\vspace{0.7cm}
+{\sffamily\small\bfseries\color{muted}BÁO CÁO THỰC HÀNH HỆ ĐIỀU HÀNH}\\[0.5cm]
+{\fontsize{30}{35}\selectfont\bfseries\color{darkblue}Lab 03}\\[0.4cm]
+{\fontsize{23}{29}\selectfont\bfseries Khai thác bảng trang\\trên xv6-riscv}\\[0.4cm]
+{\large\color{muted}Shared page, vmprint và pgaccess}\par
+\vspace{0.7cm}{\color{darkblue}\rule{0.8\textwidth}{0.7pt}}\par
+\vspace{0.7cm}
+\begin{tabularx}{0.8\textwidth}{@{}p{0.25\textwidth}Y@{}}
+\textbf{Lớp} & \textbf{Giảng viên hướng dẫn}\\[3pt]
+CQ2024/22 & ThS. Lê Viết Long\\
+\end{tabularx}\par\vspace{0.8cm}
+\textbf{Nhóm thực hiện}\par\smallskip
+\begin{tabularx}{0.8\textwidth}{@{}Y>{\centering\arraybackslash}p{3.5cm}@{}}
+\toprule\rowcolor{lightblue}\textbf{Họ và tên} & \textbf{Mã số sinh viên}\\\midrule
+Dương Nhựt Duy & 24120293\\
+Phan Lê Đăng Khoa & 24120347\\
+Âu Bảo Trân & 24120468\\\bottomrule
+\end{tabularx}
+\vfill
+{\small\color{muted}Thủ Đức, TP. Hồ Chí Minh -- \ValidationDate}\par
+\end{titlepage}
+\pagenumbering{roman}\hypersetup{pageanchor=true}
+\tableofcontents\clearpage\pagenumbering{arabic}
+
+\section{Mục tiêu, môi trường và phạm vi}
+Lab 3 khảo sát bảng trang qua ba yêu cầu: cung cấp PID bằng trang chia sẻ chỉ đọc,
+in cây bảng trang và báo cáo các trang đã được truy cập. Đề của môn học là căn cứ
+chính; tài liệu MIT 2023 được dùng để đối chiếu yêu cầu~\cite{assignment,mit}.
+Source kế thừa tiện ích Lab 1 và các syscall \code{trace}, \code{sysinfo},
+\code{ptree} của Lab 2, không thêm bài superpage của phiên bản MIT khác.
+
+\begin{table}[H]\centering\small
+\caption{Môi trường và source được kiểm tra ngày \ValidationDate.}
+\begin{tabularx}{\textwidth}{@{}P{3.4cm}Y@{}}\toprule
+Thành phần & Cấu hình\\\midrule
+Hệ thống & Linux, xv6-riscv; \code{LAB=pgtbl}\\
+Toolchain & RISC-V GCC \GCCVersion; QEMU \QEMUVersion; Python \PythonVersion\\
+Máy ảo & \code{virt}, 128 MiB RAM, ba hart, không dùng BIOS\\
+Bộ nhớ user & Trang 4096 byte; hai user stack pages kế thừa Lab 1--2\\
+Source Lab 2 & \code{1c503f0}, tag \code{lab3-base}\\
+Source tích hợp & \code{\SourceCommit}; log và manifest trong \code{docs/lab03/validation/}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Các kết quả trong báo cáo gắn với source tích hợp đã commit. Bộ chấm trong repo
+là test nội bộ viết theo đề; \textbf{100/100 không phải điểm chấm chính thức của
+môn học}. Báo cáo kiểm chứng chức năng và xử lý lỗi, không đo tỷ lệ tăng tốc.
+
+\section{4.1 -- Tăng tốc truy vấn PID bằng shared page}
+\subsection{Mapping và quyền sở hữu trang}
+Mỗi process giữ thêm con trỏ \code{p->usyscall}. Sau khi có PID và trapframe,
+\code{allocproc()} cấp phát một trang, xóa sạch 4096 byte rồi ghi PID vào đầu trang.
+Việc xóa cả trang tránh để user đọc được dữ liệu cũ trong phần padding.
+\code{proc\_pagetable()} map địa chỉ \code{USYSCALL = TRAPFRAME - PGSIZE} với
+\code{PTE\_U | PTE\_R}; hàm map thêm \code{PTE\_V}. Không có quyền W hoặc X.
+Helper \code{ugetpid()} đọc trường PID trực tiếp qua mapping này.
+
+\code{proc\_freepagetable()} chỉ gỡ mapping bằng \code{do\_free=0}, vì trang vật lý
+thuộc process, không thuộc từng page table. Hàm \code{freeproc()} giải phóng trang
+đúng một lần và đặt con trỏ về 0. Nếu cấp phát hay tạo bảng lỗi, đường rollback
+thu hồi các tài nguyên đã có.
+
+\begin{table}[H]\centering\small
+\caption{Vòng đời shared page và điều kiện cần giữ.}
+\begin{tabularx}{\textwidth}{@{}P{2.3cm}Y@{}}\toprule
+Tình huống & Cách xử lý\\\midrule
+\code{fork()} & Child gọi allocproc, nhận trang riêng chứa PID mới. Vùng cao USYSCALL không bị uvmcopy ghi đè bằng dữ liệu của parent.\\
+\code{exec()} & Ảnh mới map lại cùng trang PID. Trong lúc chuyển ảnh, hai bảng có thể cùng tham chiếu trang; hủy bảng cũ không được free trang đó.\\
+Exec lỗi & Hủy bảng tạm, giữ nguyên trang PID và ảnh đang chạy.\\
+Exit/wait & Trang còn tồn tại khi process là zombie; wait thu hồi qua freeproc.\\
+Thiếu bộ nhớ & Thu hồi cấp phát dở dang, không để slot tái sử dụng giữ con trỏ cũ.\\
+\bottomrule\end{tabularx}\end{table}
+
+\subsection{Kiểm chứng và câu hỏi bổ sung}
+Test riêng xác nhận PID parent/child, padding bằng 0, 96 lần tái sử dụng slot và
+8 child cùng tồn tại. Chuỗi 16 lần exec thành công cùng 32 ELF lỗi không làm giảm
+bộ nhớ rảnh sau thu hồi. User store vào USYSCALL tạo store page fault
+\code{0xf}; gọi code tại đó tạo instruction page fault \code{0xc}. Kernel copyout
+qua pipe cũng không ghi được. Khi chỉ trace syscall getpid, 128 lượt ugetpid
+không phát sinh bản ghi getpid, phù hợp với đường đọc không dùng \code{ecall}.
+
+\textbf{Syscall nào khác có thể tăng tốc?} \code{uptime()} là một ứng viên nếu
+kernel xuất bản tick và cập nhật với chi phí hợp lý. \code{sysinfo()} có thể dùng
+snapshot chia sẻ, nhưng phải xác định độ trễ và tính nhất quán giữa nhiều trường;
+có thể cần sequence counter khi cập nhật. Đây là đề xuất, chưa triển khai.
+Các syscall có tác động như fork, exec hoặc write vẫn cần vào kernel. Đáp án
+chi tiết nằm trong \code{answers-pgtbl.txt}. Chi phí của giải pháp PID là thêm
+một trang 4 KiB cho mỗi process còn giữ tài nguyên.
+
+\section{4.2 -- In và giải thích bảng trang}
+\subsection{Duyệt cây và định dạng output}
+\code{vmprint()} in địa chỉ bảng gốc, sau đó duyệt 512 entry theo index tăng dần.
+Entry thiếu V bị bỏ qua. Entry không có R/W/X là bảng con; entry có R/W/X là leaf
+và không được diễn giải tiếp như bảng trang. Mỗi mức thêm một nhóm \code{ ..};
+PTE và PA dùng \code{\%p}. Hook trong exec chỉ gọi cho PID 1, sau khi cập nhật
+bảng mới và ngay trước return. Hàm chỉ đọc, không thay đổi PTE.
+
+Công cụ đối chiếu phân tích ELF thật của init, layout stack và các mapping đặc
+biệt. Snapshot tích hợp có \EntryCount{} entry hợp lệ, \LeafCount{} leaf; địa chỉ
+bảng gốc là \code{\PageTableRoot}. Đây là output thực tế, không chép PA từ hình mẫu:
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\VerbatimInput[fontsize=\footnotesize,frame=leftline,framesep=7pt]{docs/lab03/report-vmprint.txt}
+\end{minipage}\par\smallskip
+
+\subsection{Nội dung từng leaf và quyền truy cập}
+\begin{table}[H]\centering\small
+\caption{Tám leaf của init trên bản tích hợp. V: valid; U: user; R/W/X: đọc/ghi/thực thi.}
+\begin{tabularx}{\textwidth}{@{}P{3.2cm}P{2.7cm}Y@{}}\toprule
+VA & Flags & Nội dung logic\\\midrule
+\LeafRows
+\bottomrule\end{tabularx}\end{table}
+Guard vẫn có trang vật lý nhưng không có U, nên user không thể truy cập. Hai leaf
+stack là cấu hình kế thừa; vì vậy output có thêm một trang stack so với mẫu một
+trang. USYSCALL có U/R nhưng không W/X; TRAPFRAME và TRAMPOLINE không có U.
+PA có thể thay đổi giữa các lần cấp phát; kiểm tra tập VA, quyền, thứ tự cây và
+phép PTE2PA giúp tránh phụ thuộc một bộ địa chỉ vật lý cố định.
+
+\section{4.3 -- Phát hiện các trang đã truy cập}
+\subsection{Giao diện, mask và kiểm tra tham số}
+Syscall \code{pgaccess(base, npages, mask)} dùng ID 25, giữ nguyên IDs Lab 2 là
+22--24. Nhóm chọn base căn trang, \(1\leq npages\leq32\), output kiểu \code{uint}
+32 bit và giá trị trả về 0/-1. Vùng quét cùng 4 byte output phải nằm trong logical
+user memory. Đây là quy ước nhóm cho các điểm đề không quy định chi tiết.
+
+\code{PTE\_A} là bit 6. Trong cấu hình QEMU đã kiểm tra, phần cứng đặt A khi
+trang được sử dụng. Về kiến trúc, A phản ánh truy cập đọc, ghi hoặc lấy lệnh từ
+lần xóa trước; nó không phải bộ đếm hay dấu thời gian chính xác~\cite{riscv}.
+Bit i của mask đại diện trang \(base+i\times4096\):
+\[
+ M=\sum_{i=0}^{n-1}\left[\mathrm{PTE}_i\,\&\,\mathrm{PTE\_A}\ne0\right]2^i.
+\]
+Test chạm các trang 0, 5, 31 và đối chiếu mask \code{0x80000021}, kiểm tra cả bit
+cao nhất và hai canary để chắc chắn chỉ có 4 byte được ghi.
+
+Handler kiểm tra số trang trước khi dịch bit. Các phép so sánh bằng hiệu kiểm
+tra giới hạn MAXVA và p->sz mà không làm tràn phép cộng. Mọi trang output phải
+valid, user và writable, kể cả buffer đi qua hai trang; trang quét phải valid,
+user và leaf. Guard, heap end, địa chỉ tràn và buffer read-only đều bị từ chối.
+
+\subsection{Giữ lịch sử khi lỗi và đồng bộ TLB}
+Vòng đầu chỉ kiểm tra PTE và gom mask. Sau khi toàn bộ vùng hợp lệ, copyout trả
+mask về user; chỉ khi copy thành công mới xóa các bit A đã thu thập. Vì vậy, lời
+gọi lỗi không tiêu thụ lịch sử truy cập hoặc ghi mask dở dang. Test buffer lỗi
+được theo sau bằng query hợp lệ để kiểm tra các bit cũ vẫn còn.
+
+Xóa bit trong bộ nhớ cần đi cùng đồng bộ dịch địa chỉ~\cite{riscv}. Bản xv6 này
+thực hiện sfence.vma trong userret khi chuyển sang user page table, trước khi user
+chạy tiếp. Đó là điểm fence của implementation hiện tại; không cần thêm một lệnh
+trùng trong handler. Test truy cập lại cùng trang qua nhiều lần query đã đạt.
+Khi fork, uvmcopy sao chép cả flags; test child xóa snapshot ban đầu trước khi
+đo các truy cập mới và xác nhận child không làm thay đổi mask của parent.
+
+\section{Kiểm thử trên cùng bản tích hợp}
+\subsection{Quy trình và kết quả}
+Các branch riêng trước bổ sung đều đạt test chức năng phần mình. Phần còn thiếu
+là test biên, phân tích leaf, log và bước tích hợp. Lần rà soát giữ logic kernel đã
+đạt, bổ sung kiểm tra, chuẩn hóa indent exec và xử lý conflict Makefile bằng cách
+giữ cả hai helper. Lịch sử commit của ba thành viên được bảo toàn bằng merge.
+
+\begin{table}[H]\centering\small
+\caption{Kết quả ngày \ValidationDate{} trên commit \code{\SourceCommit}.}
+\begin{tabularx}{\textwidth}{@{}P{7.1cm}Y@{}}\toprule
+Bộ kiểm tra & Kết quả\\\midrule
+Clean build kernel và filesystem & PASS\\
+\code{make grade}, gồm pgtbltest chạy chung & \GradeGroups/\GradeGroups{} nhóm, 100/100 nội bộ\\
+\code{make check-ugetpid} & \UgetpidGroups/\UgetpidGroups{} nhóm, 100/100\\
+\code{make check-pgaccess} & \PgaccessGroups/\PgaccessGroups{} nhóm, 100/100\\
+Hồi quy Lab 1, trace và Lab 2 & \RegressionGroups/\RegressionGroups{} nhóm\\
+\code{usertests -q} của xv6 & \KernelTests{} bài, ALL TESTS PASSED\\
+Đối chiếu ELF/layout của vmprint & \LeafCount{} leaf, quyền và PTE2PA đạt\\
+\bottomrule\end{tabularx}\end{table}
+\VerbatimInput[fontsize=\small,frame=leftline,framesep=7pt]{docs/lab03/report-tests.txt}
+
+Test 4.1 có fork/exec, quyền R/W/X, padding, thiếu bộ nhớ và thu hồi allocation dở.
+Test 4.3 có count 0/-1/33/INT\_MAX, base lệch trang, guard, MAXVA/tràn, output qua
+ranh giới trang và đúng heap end, gọi lặp, fork và trace. So sánh freemem trước/sau
+xác nhận các query và process đã thu hồi không làm mất trang trong các tình huống
+được kiểm tra. Hai user trap của test quyền là kết quả chủ đích, được kiểm tra
+đúng scause và địa chỉ lỗi; không bị bỏ qua chung như mọi trap đều hợp lệ.
+
+\subsection{Tái hiện và giới hạn kết luận}
+Tại source đã commit, tắt QEMU tương tác rồi chạy tuần tự:
+\begin{terminal}
+python3 tools/verify-lab03.py --full
+\end{terminal}
+Các suite dùng chung fs.img và cổng GDB, tạo lại filesystem image. Context lưu
+commit, phiên bản công cụ, lệnh, exit code, thời lượng và hash source. Nhật ký
+được chọn trong \code{docs/lab03/validation/}; dữ liệu leaf và excerpt của báo cáo
+được sinh từ log này. CI đã chuyển sang chấm toàn bài tự động sau tích hợp.
+
+Kết quả giới hạn ở QEMU và các trường hợp đã kiểm tra; không bảo đảm mọi cấu hình
+RISC-V hay mọi workload. Chưa đo latency/throughput, chưa triển khai uptime/sysinfo
+qua shared page và không xử lý Svade thay cho chế độ cập nhật A đang dùng.
+Chính sách pgaccess hiện không quét các trang đặc biệt nằm ngoài p->sz.
+
+\section{Đóng góp và kết luận}
+\begin{table}[H]\centering\small
+\caption{Phần code ban đầu có thể đối chiếu trong lịch sử.}
+\begin{tabularx}{\textwidth}{@{}P{3.7cm}Y@{}}\toprule
+Thành viên & Phần bàn giao\\\midrule
+Phan Lê Đăng Khoa & 4.1, quản lý vòng đời shared page; code \code{cf9756f}, bàn giao \code{b3254f9}; chuẩn bị repo và CI.\\
+Âu Bảo Trân & 4.2, vmprint và hook exec; commit \code{69ceb9d}, có log test riêng.\\
+Dương Nhựt Duy & 4.3, kiểm tra tham số, gom/xóa PTE\_A và copyout; commit \code{6293821}.\\
+\bottomrule\end{tabularx}\end{table}
+Đợt hoàn thiện chung ngày 30/11 bổ sung test biên pgaccess, đối chiếu leaf, log,
+tích hợp và tổng hợp báo cáo. Đây là rà soát kỹ thuật; biên bản review cá nhân và
+xác nhận báo cáo của từng thành viên chưa được cung cấp, nên không được đánh dấu
+thay. Bài đạt ba yêu cầu chức năng trên cùng source và giữ các kiểm tra hồi quy
+đã nêu. Điểm cần chú ý nhất là quyền sở hữu trang qua exec và việc chỉ xóa accessed
+bits sau khi query thành công.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{assignment} Tài liệu môn Hệ điều hành, \emph{Project 3 -- Page Table},
+\code{Lab3\_OS\_PageTable.pdf}, tr. 1--5; kèm hướng dẫn Project 3 trong repository.
+\bibitem{mit} MIT PDOS, \emph{Lab: page tables}, 2023.
+\url{https://pdos.csail.mit.edu/6.828/2023/labs/pgtbl.html}.
+\bibitem{riscv} RISC-V International, \emph{Supervisor-Level ISA, Version 1.13},
+mục Addressing and Memory Protection và Supervisor Memory-Management Fence,
+bản thư viện ngày 20/01/2026.
+\url{https://docs.riscv.org/reference/isa/v20260120/priv/supervisor.html}.
+\bibitem{source} Nhóm thực hiện, \emph{Source và minh chứng kiểm thử Lab 3}.
+\url{https://github.com/EndlessMelody/os-lab3}, commit \code{\SourceCommit}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -33,3 +33,19 @@ một trang vật lý 4096 byte cho đến lúc được wait()/thu hồi.
 
 Các phương án uptime/sysinfo ở trên là đề xuất giải thích; nhánh này chỉ triển
 khai shared page chứa PID theo yêu cầu 4.1.
+
+Phần 4.2 — Giải thích leaf của init trên source tích hợp 35ddb13
+
+VA 0x0: text/rodata, flags V R X U; user đọc/thực thi nhưng không ghi.
+VA 0x1000: data/BSS, V R W U; user đọc/ghi, không thực thi.
+VA 0x2000: stack guard, V R W nhưng không U; user bị chặn dù có mapping vật lý.
+VA 0x3000 và 0x4000: hai trang user stack, V R W U. Hai stack pages là cấu hình
+kế thừa Lab 1–2, vì vậy số leaf thấp có thể khác hình mẫu một trang stack.
+VA 0x3fffffd000: USYSCALL, V R U; trang PID riêng cho process, không W/X.
+VA 0x3fffffe000: TRAPFRAME, V R W và không U; lưu thanh ghi phục vụ trap/return.
+VA 0x3ffffff000: TRAMPOLINE, V R X và không U; code chuyển user/kernel và bảng trang.
+
+Output hiện có 12 entry hợp lệ và 8 leaf. Các giá trị PA/PTE cụ thể của lần kiểm
+tra nằm trong docs/lab03/validation/vmprint.txt và leaf-analysis.json. PA không
+phải hằng số phải khớp hình mẫu; chúng phụ thuộc cấp phát của lần chạy. Công cụ
+analyze-vmprint.py đối chiếu toàn bộ leaf với ELF init, layout và quyền thực tế.

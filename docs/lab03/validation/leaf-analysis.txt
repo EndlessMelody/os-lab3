@@ -1,0 +1,1 @@
+vmprint: 12 valid entries, 8 leaves; ELF/layout/permissions PASS

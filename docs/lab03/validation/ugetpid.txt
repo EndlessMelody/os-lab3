@@ -1,0 +1,31 @@
+./grade-lab03-ugetpid -v
+make[1]: Entering directory '/home/melody/os-lab2'
+make[1]: 'kernel/kernel' is up to date.
+make[1]: Leaving directory '/home/melody/os-lab2'
+== Test ugetpid supplied scaffold test ==
+$ make qemu-gdb
+ugetpid supplied scaffold test: OK (1.8s)
+== Test ugetpid fast path does not issue getpid syscalls ==
+$ make qemu-gdb 'UEXTRA=user/xargstest.sh user/_ugetpidcheck'
+ugetpid fast path does not issue getpid syscalls: OK (0.9s)
+== Test ugetpid page initialization, process-slot reuse and leaks ==
+$ make qemu-gdb 'UEXTRA=user/xargstest.sh user/_ugetpidcheck'
+ugetpid page initialization, process-slot reuse and leaks: OK
+== Test ugetpid concurrent process isolation == make[1]: Warning: File 'tests/ugetpidcheck.d' has modification time 0.4 s in the future
+make[1]: warning:  Clock skew detected.  Your build may be incomplete.
+
+$ make qemu-gdb 'UEXTRA=user/xargstest.sh user/_ugetpidcheck'
+ugetpid concurrent process isolation: OK (0.9s)
+== Test ugetpid successful and failed exec ownership ==
+$ make qemu-gdb 'UEXTRA=user/xargstest.sh user/_ugetpidcheck'
+ugetpid successful and failed exec ownership: OK (1.0s)
+== Test ugetpid user store and kernel copyout protection ==
+$ make qemu-gdb 'UEXTRA=user/xargstest.sh user/_ugetpidcheck'
+ugetpid user store and kernel copyout protection: OK (0.9s)
+== Test ugetpid page is not executable ==
+$ make qemu-gdb 'UEXTRA=user/xargstest.sh user/_ugetpidcheck'
+ugetpid page is not executable: OK (0.8s)
+== Test ugetpid low-memory fork rollback and complete cleanup ==
+$ make qemu-gdb 'UEXTRA=user/xargstest.sh user/_ugetpidcheck'
+ugetpid low-memory fork rollback and complete cleanup: OK (2.7s)
+Score: 100/100

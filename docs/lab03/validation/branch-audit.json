@@ -1,0 +1,29 @@
+[
+  {
+    "branch": "lab3-ugetpid",
+    "commit": "b3254f9d99e728db687a3053b5ea10fa88152eb6",
+    "command": [
+      "make",
+      "check-ugetpid"
+    ],
+    "returncode": 0
+  },
+  {
+    "branch": "lab3-vmprint",
+    "commit": "69ceb9dfb24ca48b900d0f1a9b31be35caf495c3",
+    "command": [
+      "./grade-lab-pgtbl",
+      "vmprint"
+    ],
+    "returncode": 0
+  },
+  {
+    "branch": "lab3-pgaccess",
+    "commit": "62938211c1930e2aa994d9a7670c72b6b8211411",
+    "command": [
+      "./grade-lab-pgtbl",
+      "pgaccess"
+    ],
+    "returncode": 0
+  }
+]

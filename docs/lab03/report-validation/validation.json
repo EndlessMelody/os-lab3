@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-30",
+  "pdf": "24120293_24120347_24120468_Report.pdf",
+  "sha256": "a9b1610125bbc2c2ae1d6340014459d4b75c9f0f3f9cca7902523b4f34534614",
+  "source_commit": "35ddb13202f161a5a0b046f30a4f505bea2861c7",
+  "pages": 7,
+  "required_content": "PASS",
+  "text_bounds": "PASS",
+  "missing_glyphs": "NONE",
+  "overfull_boxes": "NONE",
+  "renderer_version": "2.2",
+  "visual_review": "PASS: page layout and final vmprint/leaf pages inspected",
+  "latex_sha256": "c2ab82f5ee18302be4385e4120ea57b707fbf837b6d8a694b5af63105fcc29d7",
+  "builder_sha256": "ddf2505654cbdb55836e0647834624cb1eb2def527a510d6d568f4d873168d15"
+}

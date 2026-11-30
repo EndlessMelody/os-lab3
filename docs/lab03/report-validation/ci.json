@@ -1,0 +1,10 @@
+{
+  "source_commit": "35ddb13202f161a5a0b046f30a4f505bea2861c7",
+  "run_id": 46349869848,
+  "url": "https://github.com/EndlessMelody/os-lab3/actions/runs/46349869848",
+  "conclusion": "success",
+  "jobs": {
+    "regression": "success",
+    "pgtbl": "success"
+  }
+}

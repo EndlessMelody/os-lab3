@@ -1,0 +1,104 @@
+{
+  "root": "0x0000000087f4d000",
+  "entries": 12,
+  "leaf_count": 8,
+  "stack_pages": 2,
+  "leaves": [
+    {
+      "path": [
+        0,
+        0,
+        0
+      ],
+      "va": "0x0000000000000000",
+      "pa": "0x0000000087f4a000",
+      "pte": "0x0000000021fd281b",
+      "flags": "V R X U",
+      "purpose": "text/rodata"
+    },
+    {
+      "path": [
+        0,
+        0,
+        1
+      ],
+      "va": "0x0000000000001000",
+      "pa": "0x0000000087f47000",
+      "pte": "0x0000000021fd1c17",
+      "flags": "V R W U",
+      "purpose": "data/BSS"
+    },
+    {
+      "path": [
+        0,
+        0,
+        2
+      ],
+      "va": "0x0000000000002000",
+      "pa": "0x0000000087f46000",
+      "pte": "0x0000000021fd1807",
+      "flags": "V R W",
+      "purpose": "stack guard"
+    },
+    {
+      "path": [
+        0,
+        0,
+        3
+      ],
+      "va": "0x0000000000003000",
+      "pa": "0x0000000087f45000",
+      "pte": "0x0000000021fd1417",
+      "flags": "V R W U",
+      "purpose": "user stack 1"
+    },
+    {
+      "path": [
+        0,
+        0,
+        4
+      ],
+      "va": "0x0000000000004000",
+      "pa": "0x0000000087f44000",
+      "pte": "0x0000000021fd1017",
+      "flags": "V R W U",
+      "purpose": "user stack 2"
+    },
+    {
+      "path": [
+        255,
+        511,
+        509
+      ],
+      "va": "0x0000003fffffd000",
+      "pa": "0x0000000087f55000",
+      "pte": "0x0000000021fd5413",
+      "flags": "V R U",
+      "purpose": "USYSCALL"
+    },
+    {
+      "path": [
+        255,
+        511,
+        510
+      ],
+      "va": "0x0000003fffffe000",
+      "pa": "0x0000000087f56000",
+      "pte": "0x0000000021fd5807",
+      "flags": "V R W",
+      "purpose": "TRAPFRAME"
+    },
+    {
+      "path": [
+        255,
+        511,
+        511
+      ],
+      "va": "0x0000003ffffff000",
+      "pa": "0x0000000080006000",
+      "pte": "0x000000002000180b",
+      "flags": "V R X",
+      "purpose": "TRAMPOLINE"
+    }
+  ]
+}

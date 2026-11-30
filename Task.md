@@ -1,47 +1,33 @@
-# Lab 3 — Checklist triển khai và bàn giao
+# Lab 3 — Tiến độ sau rà soát ngày 30/11/2026
 
-Đối chiếu [đề chính thức](Lab3_OS_PageTable.pdf),
-[phân công](Lab3_PageTable_PhanCong.html) và [TEAM.md](docs/lab03/TEAM.md).
-Ngày chuẩn bị: 25/11/2026. Chỉ đánh dấu kết quả code, test và review khi có minh chứng.
+Căn cứ: [phân công](Lab3_PageTable_PhanCong.html), [rà soát branch](docs/lab03/REVIEW.md)
+và [context source tích hợp](docs/lab03/validation/context.json).
 
-## DevOps
+## Code và kiểm thử
 
-- [x] Giữ lịch sử Lab 1–2, baseline `1c503f0afc41a203de08b4cc66dadb1db506f7df`.
-- [x] Dọn tài nguyên lab cũ khỏi cây làm việc; bảo toàn bằng tag `lab3-base`.
-- [x] Đổi cấu hình và hướng dẫn sang repository `EndlessMelody/os-lab3`.
-- [x] Chuẩn bị giao diện chung, test nội bộ, CI build + hồi quy và mẫu PR.
-- [x] Build sạch và 33 nhóm test hồi quy đạt; Page Table 0/100 ở baseline scaffold `lab3-start`.
-- [x] Đã push `main`, `lab3-base`, `lab3-start` và ba branch cá nhân lên GitHub.
+- [x] Đăng Khoa: shared PID page, quyền user chỉ đọc, fork/exec/exit và rollback; 8 nhóm test PASS.
+- [x] Bảo Trân: vmprint đệ quy, defs.h/exec hook, format và giải thích từng leaf.
+- [x] Nhựt Duy: pgaccess/PTE_A, kiểm tra tham số, mask/copyout và xóa A; 7 nhóm test PASS.
+- [x] Kiểm tra lại từng branch từ source sạch; giữ code và lịch sử commit của thành viên.
+- [x] Bổ sung kiểm tra biên/log/report notes còn thiếu trên nhánh vmprint và pgaccess.
+- [x] Rà soát kỹ thuật ba phần, xử lý conflict Makefile và tích hợp vào main.
+- [x] Clean build, make grade 100/100 nội bộ và pgtbltest chạy chung.
+- [x] 33 nhóm hồi quy Lab 1–2, 60 bài usertests -q và phân tích 8 leaf PASS.
+- [x] Bật CI chấm toàn bài tự động sau tích hợp.
 
-## Đăng Khoa — 4.1, branch `lab3-ugetpid`
+## Báo cáo
 
-- [x] Cấp phát/khởi tạo shared page theo PID, map `USYSCALL` với `PTE_U | PTE_R`.
-- [x] Xử lý free/unmap, nhánh lỗi, fork/exec/exit và tái sử dụng process slot.
-- [x] `pgtbltest ugetpid` đạt; bổ sung test quyền user read-only và vòng đời.
-- [x] Commit/push code `cf9756f` trên `lab3-ugetpid`; lưu log tại `docs/lab03/evidence/lab3-ugetpid/`.
-- [x] Chuẩn bị nội dung báo cáo 4.1 trong `docs/lab03/UGETPID.md` và trả lời câu hỏi shared page trong `answers-pgtbl.txt`.
-- [ ] Review `pgaccess` của Nhựt Duy; chuẩn bị source ZIP sạch khi chốt.
+- [x] Soạn nội dung 4.1, 4.2, 4.3, môi trường, kết quả thực tế, khó khăn và giới hạn.
+- [x] Có answers-pgtbl.txt, gồm câu hỏi shared page và giải thích các leaf.
+- [x] Dựng PDF `24120293_24120347_24120468_Report.pdf` cùng source LaTeX và hướng dẫn tái hiện.
+- [ ] Mỗi thành viên đọc lại phần mình, xác nhận nội dung và review chéo cá nhân theo phân công.
 
-## Bảo Trân — 4.2, branch `lab3-vmprint`
+## Đóng gói và nộp — giai đoạn tiếp theo
 
-- [ ] Viết `vmprint` đệ quy, bỏ PTE invalid, phân biệt leaf, in đúng format `%p`.
-- [ ] Khai báo `defs.h`, gọi trong `exec.c` khi PID = 1 trước `return argc`.
-- [ ] Test `vmprint` đạt; phân tích từng leaf theo layout thực tế (hai stack pages).
-- [ ] Review `ugetpid` của Đăng Khoa; tích hợp đủ ba phần sau review.
-- [ ] Viết phần 4.2, tổng hợp báo cáo PDF và minh chứng tích hợp.
+- [ ] Đăng Khoa: source ZIP đã make clean từ đúng commit cuối.
+- [ ] Nhựt Duy: patch từ lab3-base, kiểm tra tái dựng source, thư mục Realease/ và Source/.
+- [ ] Kiểm tra ZIP ngoài, checksums, PDF và đáp án; dùng MSSV tăng dần 24120293_24120347_24120468.
+- [ ] Xác nhận hạn/người nộp Moodle, upload và kiểm tra kết quả nộp.
 
-## Nhựt Duy — 4.3, branch `lab3-pgaccess`
-
-- [ ] Thay stub `sys_pgaccess`, định nghĩa `PTE_A` bit 6, kiểm tra địa chỉ/số trang/buffer.
-- [ ] Dùng mask `uint` 32 bit, `walk`, xóa accessed bit và `copyout` kết quả.
-- [ ] `pgtbltest pgaccess` đạt; bổ sung test tham số lỗi, biên mask và gọi lặp lại.
-- [ ] Review `vmprint` của Bảo Trân; viết phần 4.3 và tổng kết/hạn chế.
-- [ ] Tạo patch từ `lab3-base`, tổng hợp `answers-*.txt`, kiểm tra gói nộp.
-
-## Chốt chung — code 27/11, báo cáo 29/11/2026
-
-- [ ] Chạy `pgtbltest`, `make grade` và hồi quy trên cùng commit tích hợp; lưu log.
-- [ ] Review chéo đầy đủ; mỗi thành viên xác nhận nội dung báo cáo phần mình.
-- [ ] Tạo PDF, patch `Realease/`, ZIP source đã `make clean`, đáp án và ZIP ngoài.
-- [ ] Kiểm tra patch áp dụng được vào baseline, source ZIP build được và MSSV tăng dần.
-- [ ] Xác nhận hạn/người nộp; nộp Moodle và kiểm tra kết quả upload.
+Review kỹ thuật trong đợt này không được ghi thành review cá nhân của thành viên
+khi chưa có xác nhận. Chưa thực hiện upload Moodle.
